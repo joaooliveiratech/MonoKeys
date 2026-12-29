@@ -1,0 +1,23 @@
+[package]
+name = "monokeys-core"
+description = "Vial protocol, keyboard model and use cases for MonoKeys"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+simulator = []
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+dirs = "6.0"
+hidapi = { version = "2.6", features = ["macos-shared-device"] }
+image = { version = "0.25.1", default-features = false, features = ["gif", "jpeg", "png", "webp"] }
+lzma-rs = "0.3"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tempfile = "3.15"
+thiserror = "2.0"
+

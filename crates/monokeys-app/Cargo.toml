@@ -1,0 +1,39 @@
+[package]
+name = "monokeys"
+description = "Native macOS configurator for Vial split keyboards"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+test = false
+doctest = false
+
+[[bin]]
+name = "monokeys"
+path = "src/main.rs"
+test = false
+
+[[test]]
+name = "ui"
+harness = false
+
+[dependencies]
+anyhow = "1.0"
+gpui = "0.3.0"
+gpui_platform = { version = "0.3.0", features = ["font-kit", "runtime_shaders"] }
+monokeys-core = { path = "../monokeys-core" }
+image = { version = "0.25.1", default-features = false, features = ["png"] }
+objc2 = "0.6"
+objc2-core-foundation = "0.3"
+objc2-core-graphics = "0.3"
+objc2-core-text = "0.3"
+
+[dev-dependencies]
+image = { version = "0.25.1", default-features = false, features = ["gif"] }
+gpui = { version = "0.3.0", features = ["test-support"] }
+gpui_platform = { version = "0.3.0", features = ["test-support"] }
+monokeys-core = { path = "../monokeys-core", features = ["simulator"] }
+tempfile = "3.15"

@@ -1,0 +1,60 @@
+#pragma once
+
+#include <stdbool.h>
+#include <stdint.h>
+
+#define SCREENS_COMMAND 0x40
+#define SCREENS_VERSION 6
+#define SCREENS_WIDTH 32
+#define SCREENS_HEIGHT 128
+#define SCREENS_FRAME_BYTES 512
+#define SCREENS_MAX_FRAMES 300
+#define SCREENS_CHUNK_BYTES 28
+#define SCREENS_COLUMNS 5
+#define SCREENS_ROWS 16
+#define SCREENS_VALUES 8
+#define SCREENS_LAYER_NAMES 16
+#define SCREENS_DEFAULT_SLEEP 300
+#define SCREENS_NEVER_SLEEP 0
+#define SCREENS_FLAG_INVERT 0x01
+#define SCREENS_FLAG_BURN_IN 0x02
+
+enum screens_operation {
+    SCREENS_INFO = 0,
+    SCREENS_CHUNK,
+    SCREENS_SHOW,
+    SCREENS_BEGIN,
+    SCREENS_STORE,
+    SCREENS_FINISH,
+    SCREENS_ERASE,
+    SCREENS_SETTINGS,
+    SCREENS_VALUE,
+    SCREENS_ANIMATION,
+    SCREENS_FOLLOW,
+};
+
+enum screens_motion {
+    SCREENS_ALWAYS = 0,
+    SCREENS_TYPING,
+    SCREENS_WPM_SPEED,
+    SCREENS_REACTIVE,
+};
+
+enum screens_field {
+    SCREENS_LAYER = 0x80,
+    SCREENS_WPM,
+    SCREENS_CAPS,
+    SCREENS_MODS,
+    SCREENS_FIRST_VALUE = 0x90,
+};
+
+enum screens_result {
+    SCREENS_DONE = 0,
+    SCREENS_BUSY,
+    SCREENS_REJECTED,
+    SCREENS_UNREACHABLE,
+    SCREENS_CORRUPTED,
+};
+
+void screens_init(void);
+void screens_task(void);
